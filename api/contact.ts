@@ -52,7 +52,9 @@ export default async function handler(req: Request, res: Response) {
     await messages.insertOne({ ...parsed.value, ipHash, createdAt: new Date() })
     return reply(res, 201, { ok: true })
   } catch (error) {
-    console.error('contact: could not save', error instanceof Error ? error.name : error)
+    // Name and numeric code only: driver messages can echo connection details.
+    const { name, code } = error as { name?: string; code?: number | string }
+    console.error('contact: could not save', name, code)
     return reply(res, 500, { error: 'Your message could not be saved.' })
   }
 }
