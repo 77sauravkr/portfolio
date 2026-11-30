@@ -45,4 +45,25 @@ describe('contact handler', () => {
     for (let i = 0; i < 5; i++) expect(await post(body, '4.4.4.4')).toBe(201)
     expect(await post(body, '4.4.4.4')).toBe(429)
   })
+
+  it('sends a WhatsApp alert that carries nothing the visitor typed', async () => {
+    vi.stubEnv('MONGODB_URI', '')
+    vi.stubEnv('RESEND_API_KEY', 'test-key')
+    vi.stubEnv('CALLMEBOT_APIKEY', 'bot-key')
+    const send = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', send)
+    expect(await post(body, '5.5.5.5')).toBe(201)
+    const url = String(send.mock.calls[1][0])
+    expect(url).toContain('api.callmebot.com')
+    for (const value of Object.values(body)) expect(decodeURIComponent(url.replaceAll('+', ' '))).not.toContain(value)
+  })
+
+  it('still accepts the message when the WhatsApp alert fails', async () => {
+    vi.stubEnv('MONGODB_URI', '')
+    vi.stubEnv('RESEND_API_KEY', 'test-key')
+    vi.stubEnv('CALLMEBOT_APIKEY', 'bot-key')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true }).mockRejectedValueOnce(new Error('down')))
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(await post(body, '6.6.6.6')).toBe(201)
+  })
 })

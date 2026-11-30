@@ -57,8 +57,27 @@ export default async function handler(req: Request, res: Response) {
       console.error('contact: delivery failed', name, code)
     }
   }
-  if (results.some((r) => r.status === 'fulfilled')) return reply(res, 201, { ok: true })
-  return reply(res, 500, { error: 'Your message could not be delivered.' })
+  if (!results.some((r) => r.status === 'fulfilled')) {
+    return reply(res, 500, { error: 'Your message could not be delivered.' })
+  }
+  if (process.env.CALLMEBOT_APIKEY) await alertOnWhatsApp(process.env.CALLMEBOT_APIKEY)
+  return reply(res, 201, { ok: true })
+}
+
+// A nudge to go and read the mail. It carries nothing the visitor typed, because CallMeBot is a
+// third party that takes the text in the URL. A failure here never fails the visitor's message.
+async function alertOnWhatsApp(key: string) {
+  const url = new URL('https://api.callmebot.com/whatsapp.php')
+  url.searchParams.set('phone', process.env.WHATSAPP_PHONE ?? '917764875287')
+  url.searchParams.set('text', 'New message on your portfolio. Check your email.')
+  url.searchParams.set('apikey', key)
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) })
+    if (!res.ok) console.error('contact: whatsapp alert failed', res.status)
+  } catch (error) {
+    // The URL holds the key, so only the error name is logged.
+    console.error('contact: whatsapp alert failed', error instanceof Error ? error.name : 'unknown')
+  }
 }
 
 // Best effort: counts reset when the function instance restarts.
