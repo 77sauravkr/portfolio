@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { MongoClient } from 'mongodb'
-import { parseMessage } from './_contact.js'
+import { parseMessage, type Message } from './_contact.js'
 
 type Request = IncomingMessage & { body?: unknown }
 type Response = ServerResponse
@@ -40,21 +40,58 @@ export default async function handler(req: Request, res: Response) {
   if (parsed.spam) return reply(res, 200, { ok: true })
 
   const uri = process.env.MONGODB_URI
-  if (!uri) return reply(res, 503, { error: 'The form is not connected yet.' })
+  const mailKey = process.env.RESEND_API_KEY
+  if (!uri && !mailKey) return reply(res, 503, { error: 'The form is not connected yet.' })
 
-  try {
-    const messages = (await connect(uri)).db('portfolio').collection('messages')
-    const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim()
-    const ipHash = createHash('sha256').update(ip).digest('hex')
-    const since = new Date(Date.now() - 60 * 60 * 1000)
-    const recent = await messages.countDocuments({ ipHash, createdAt: { $gt: since } })
-    if (recent >= LIMIT_PER_HOUR) return reply(res, 429, { error: 'That is a lot of messages. Try again in an hour.' })
-    await messages.insertOne({ ...parsed.value, ipHash, createdAt: new Date() })
-    return reply(res, 201, { ok: true })
-  } catch (error) {
-    // Name and numeric code only: driver messages can echo connection details.
-    const { name, code } = error as { name?: string; code?: number | string }
-    console.error('contact: could not save', name, code)
-    return reply(res, 500, { error: 'Your message could not be saved.' })
+  const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim()
+  const ipHash = createHash('sha256').update(ip).digest('hex')
+  if (tooMany(ipHash)) return reply(res, 429, { error: 'That is a lot of messages. Try again in an hour.' })
+
+  // Either one reaching me is enough, so a broken database does not lose the email and vice versa.
+  const jobs = [uri && save(uri, parsed.value, ipHash), mailKey && email(mailKey, parsed.value)].filter(Boolean)
+  const results = await Promise.allSettled(jobs as Promise<void>[])
+  for (const result of results) {
+    if (result.status === 'rejected') {
+      // Name and numeric code only: driver messages can echo connection details.
+      const { name, code } = result.reason as { name?: string; code?: number | string }
+      console.error('contact: delivery failed', name, code)
+    }
   }
+  if (results.some((r) => r.status === 'fulfilled')) return reply(res, 201, { ok: true })
+  return reply(res, 500, { error: 'Your message could not be delivered.' })
+}
+
+// Best effort: counts reset when the function instance restarts.
+const sent = new Map<string, number[]>()
+
+function tooMany(key: string, now = Date.now()) {
+  const recent = (sent.get(key) ?? []).filter((time) => now - time < 60 * 60 * 1000)
+  if (recent.length >= LIMIT_PER_HOUR) return true
+  sent.set(key, [...recent, now])
+  return false
+}
+
+async function save(uri: string, message: Message, ipHash: string) {
+  const messages = (await connect(uri)).db('portfolio').collection('messages')
+  const since = new Date(Date.now() - 60 * 60 * 1000)
+  if ((await messages.countDocuments({ ipHash, createdAt: { $gt: since } })) >= LIMIT_PER_HOUR) {
+    throw Object.assign(new Error(), { name: 'RateLimited' })
+  }
+  await messages.insertOne({ ...message, ipHash, createdAt: new Date() })
+}
+
+async function email(key: string, { name, email: from, message }: Message) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Portfolio <onboarding@resend.dev>',
+      to: [process.env.CONTACT_TO ?? '77sauravkumar@gmail.com'],
+      reply_to: from,
+      subject: `Portfolio message from ${name.replace(/[\r\n]+/g, ' ')}`,
+      text: `${message}\n\nFrom: ${name} <${from}>`,
+    }),
+    signal: AbortSignal.timeout(8000),
+  })
+  if (!res.ok) throw Object.assign(new Error(), { name: 'MailError', code: res.status })
 }

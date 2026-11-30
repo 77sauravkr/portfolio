@@ -19,7 +19,11 @@ npm run dev
 
 ## Deploy
 
-Deploy on Vercel and set `MONGODB_URI` (Production). Messages are stored in the `portfolio.messages` collection.
-Without the variable the form offers to send an email instead.
+Deploy on Vercel and set these Production variables. Either one is enough for the form to work.
+
+- `RESEND_API_KEY`: emails each message to you through [Resend](https://resend.com). `CONTACT_TO` overrides the address.
+- `MONGODB_URI`: stores messages in the `portfolio.messages` collection.
+
+With neither, the form offers to send an email instead.
 
 Content lives in `src/data.ts`; design rules in `design.md`.

@@ -13,11 +13,15 @@ export const commands: Command[] = [
   { label: 'Go to work', run: go('work') },
   { label: 'Go to journey', run: go('journey') },
   { label: 'Go to skills', run: go('skills') },
+  { label: 'Go to practice', run: go('practice') },
   { label: 'Write to me', run: go('contact') },
   { label: 'Open résumé', run: open(profile.resume) },
   { label: 'Open GitHub', run: open(profile.github) },
   { label: 'Open LinkedIn', run: open(profile.linkedin) },
   { label: 'Open LeetCode', run: open(profile.leetcode) },
+  { label: 'Open Take U Forward', run: open(profile.tuf) },
+  { label: 'Open GeeksforGeeks', run: open(profile.gfg) },
+  { label: 'Open Code360', run: open(profile.code360) },
 ]
 
 export function Palette() {

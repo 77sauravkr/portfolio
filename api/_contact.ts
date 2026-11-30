@@ -16,6 +16,6 @@ export function parseMessage(body: unknown): Parsed {
   if (value.message.length < 10 || value.message.length > 2000) {
     return { ok: false, error: 'Write between 10 and 2000 characters.' }
   }
-  // "company" is a hidden field people never see; bots fill it.
-  return { ok: true, value, spam: field('company') !== '' }
+  // A hidden field people never see; bots fill it. The name means nothing so autofill leaves it alone.
+  return { ok: true, value, spam: field('hp_ref') !== '' }
 }

@@ -141,6 +141,20 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; color: var(--muted); }
 
+.practice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.practice a { color: var(--ink); transition: transform 0.4s var(--spring); }
+.practice a:hover { text-decoration: none; transform: scale(1.02); }
+.practice h3 { font-size: 1.25rem; }
+.practice .big { margin: 16px 0 8px; font-size: 3.5rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.practice .big span { display: block; font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.practice .leetcode { grid-row: span 2; }
+.levels { display: flex; gap: 4px; height: 8px; margin: 24px 0 16px; }
+.levels i { border-radius: 999px; background: var(--accent); }
+.levels i:nth-child(1) { opacity: 0.4; }
+.levels i:nth-child(2) { opacity: 0.7; }
+.leetcode ul { list-style: none; padding: 0; margin: 0 0 24px; }
+.leetcode li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form label { display: grid; gap: 8px; font-size: 0.875rem; font-weight: 600; min-width: 0; }
 .form input, .form textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 400; font-size: 1rem; }
@@ -176,6 +190,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   .snapshot-body { min-height: 0; }
   .total { text-align: left; }
   .skills div { grid-template-columns: 1fr; gap: 4px; }
+  .practice { grid-template-columns: minmax(0, 1fr); }
+  .practice .leetcode { grid-row: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

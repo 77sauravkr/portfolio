@@ -47,7 +47,7 @@ export function Contact() {
           Message
           <textarea name="message" required minLength={10} maxLength={2000} rows={5} />
         </label>
-        <input className="trap" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <input className="trap" name="hp_ref" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <button className="button" disabled={status.kind === 'sending'}>
           {status.kind === 'sending' ? 'Sending…' : 'Send message'}
         </button>

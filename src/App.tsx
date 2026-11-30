@@ -1,6 +1,7 @@
 import { Contact } from './Contact'
 import { numbers, profile, projects, skills, type Project } from './data'
 import { Palette } from './Palette'
+import { Practice } from './Practice'
 import { Snapshots } from './Snapshots'
 import { toggleTheme } from './theme'
 
@@ -38,6 +39,7 @@ export function App() {
           <a className="wide-only" href="#work">Work</a>
           <a className="wide-only" href="#journey">Journey</a>
           <a className="wide-only" href="#skills">Skills</a>
+          <a className="wide-only" href="#practice">Practice</a>
           <a href="#contact">Contact</a>
           <Palette />
           <button type="button" className="pill" onClick={toggleTheme} aria-label="Switch light or dark theme">
@@ -89,10 +91,11 @@ export function App() {
             ))}
           </dl>
           <p className="muted">
-            <a href={profile.dsaProfile} target="_blank" rel="noreferrer">450+ problems</a> across LeetCode, GeeksforGeeks,
-            Coding Ninjas and TUF. <a href={profile.steigen} target="_blank" rel="noreferrer">Runner-up at STEIGEN</a>.
+            <a href={profile.steigen} target="_blank" rel="noreferrer">Runner-up at STEIGEN</a> (Shark Tank Acharya).
           </p>
         </section>
+
+        <Practice />
 
         <Contact />
       </main>
@@ -102,6 +105,9 @@ export function App() {
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={profile.leetcode} target="_blank" rel="noreferrer">LeetCode</a>
+          <a href={profile.tuf} target="_blank" rel="noreferrer">TUF</a>
+          <a href={profile.gfg} target="_blank" rel="noreferrer">GeeksforGeeks</a>
+          <a href={profile.code360} target="_blank" rel="noreferrer">Code360</a>
           <a href={`mailto:${profile.email}`}>Email</a>
         </p>
         <p className="muted small">© {new Date().getFullYear()} {profile.name}</p>

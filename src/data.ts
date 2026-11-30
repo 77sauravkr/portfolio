@@ -8,7 +8,9 @@ export const profile = {
   github: 'https://github.com/77sauravkr',
   linkedin: 'https://www.linkedin.com/in/souravkrr/',
   leetcode: 'https://leetcode.com/u/0_saurav_/',
-  dsaProfile: 'https://takeuforward.org/profile/_sourav',
+  tuf: 'https://takeuforward.org/profile/_sourav',
+  gfg: 'https://www.geeksforgeeks.org/profile/77sauravihi',
+  code360: 'https://www.naukri.com/code360/profile/souravkr',
   steigen: 'https://docs.google.com/document/d/1Nussw_PmKWFu8R4pOlMpKWn6BClB5dgi/edit',
 }
 
@@ -16,6 +18,26 @@ export const numbers = [
   { value: '450+', label: 'DSA problems solved' },
   { value: '40+', label: 'form field types my extension detects' },
   { value: '7', label: 'job portals it reads' },
+]
+
+// Read from the public profiles. Update the numbers and this date together.
+export const statsAsOf = 'December 2026'
+
+export const leetcode = {
+  solved: 179,
+  levels: [
+    { name: 'Easy', count: 74 },
+    { name: 'Medium', count: 95 },
+    { name: 'Hard', count: 10 },
+  ],
+  note: 'Longest streak 41 days · 50 Days Badge 2024',
+}
+
+export const platforms = [
+  { name: 'Take U Forward', value: '237', unit: 'problems solved', note: 'Best streak 72 days', href: profile.tuf },
+  { name: 'Code360', value: '57', unit: 'coding problems in the last year', note: 'Plus 43 quizzes · once college monthly topper', href: profile.code360 },
+  { name: 'GitHub', value: '156', unit: 'contributions in the last year', note: '11 public repositories', href: profile.github },
+  { name: 'GeeksforGeeks', value: '', unit: '', note: 'Practice profile', href: profile.gfg },
 ]
 
 export type Snapshot = {

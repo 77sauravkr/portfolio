@@ -19,7 +19,11 @@ describe('parseMessage', () => {
     expect(parseMessage(body).ok).toBe(false)
   })
 
+  it('keeps messages from visitors whose browser autofills a company', () => {
+    expect(parseMessage({ ...good, company: 'Acme' })).toMatchObject({ ok: true, spam: false })
+  })
+
   it('flags the hidden field as spam', () => {
-    expect(parseMessage({ ...good, company: 'x' })).toMatchObject({ ok: true, spam: true })
+    expect(parseMessage({ ...good, hp_ref: 'x' })).toMatchObject({ ok: true, spam: true })
   })
 })
