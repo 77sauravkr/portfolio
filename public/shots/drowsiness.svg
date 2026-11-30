@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="-apple-system,Helvetica,Arial,sans-serif">
+  <rect width="1200" height="750" fill="#0d1514"/>
+  <g fill="none" stroke="#4fd1b5" stroke-width="5">
+    <path d="M150 300 Q300 170 450 300 Q300 430 150 300Z"/><circle cx="300" cy="300" r="48"/>
+  </g>
+  <g fill="#4fd1b5"><circle cx="150" cy="300" r="13"/><circle cx="450" cy="300" r="13"/><circle cx="240" cy="246" r="13"/><circle cx="360" cy="246" r="13"/><circle cx="240" cy="354" r="13"/><circle cx="360" cy="354" r="13"/></g>
+  <path d="M750 300 Q900 340 1050 300" fill="none" stroke="#ff6961" stroke-width="5"/>
+  <g fill="#ff6961"><circle cx="750" cy="300" r="13"/><circle cx="1050" cy="300" r="13"/><circle cx="840" cy="311" r="13"/><circle cx="960" cy="311" r="13"/><circle cx="840" cy="327" r="13"/><circle cx="960" cy="327" r="13"/></g>
+  <g text-anchor="middle" font-size="40" font-weight="700">
+    <text x="300" y="500" fill="#4fd1b5">Eyes open</text><text x="900" y="500" fill="#ff6961">Eyes shut for 1.5 s</text>
+  </g>
+  <g text-anchor="middle" font-size="28" fill="#a1a1a8">
+    <text x="300" y="550">eye openness above 0.20</text><text x="900" y="550">below 0.20, so it says “Wake up!”</text>
+    <text x="600" y="680">Six points around each eye, measured on every camera frame</text>
+  </g>
+</svg>

@@ -5,6 +5,7 @@ export const profile = {
   city: 'Bengaluru',
   email: '77sauravkumar@gmail.com',
   resume: '/Sourav_Kumar_Resume.pdf',
+  whatsapp: '917764875287',
   github: 'https://github.com/77sauravkr',
   linkedin: 'https://www.linkedin.com/in/souravkrr/',
   leetcode: 'https://leetcode.com/u/0_saurav_/',
@@ -24,21 +25,29 @@ export const numbers = [
 export const statsAsOf = 'December 2026'
 
 export const leetcode = {
+  handle: '0_saurav_',
   solved: 179,
   levels: [
     { name: 'Easy', count: 74 },
     { name: 'Medium', count: 95 },
     { name: 'Hard', count: 10 },
   ],
-  note: 'Longest streak 41 days · 50 Days Badge 2024',
+  topics: [
+    ['Array', 102], ['String', 51], ['Two Pointers', 38], ['Hash Table', 37],
+    ['Sorting', 25], ['Stack', 23], ['Math', 22], ['Binary Search', 21],
+  ] as [string, number][],
+  note: 'Mostly C++ · longest streak 41 days · 50 Days Badge 2024',
 }
 
-export const platforms = [
-  { name: 'Take U Forward', value: '237', unit: 'problems solved', note: 'Best streak 72 days', href: profile.tuf },
-  { name: 'Code360', value: '57', unit: 'coding problems in the last year', note: 'Plus 43 quizzes · once college monthly topper', href: profile.code360 },
-  { name: 'GitHub', value: '156', unit: 'contributions in the last year', note: '11 public repositories', href: profile.github },
-  { name: 'GeeksforGeeks', value: '', unit: '', note: 'Practice profile', href: profile.gfg },
-]
+export const github = {
+  handle: '77sauravkr',
+  contributions: 156,
+  repos: 11,
+  // Share of code by bytes in my own repositories, leaving out one with a committed virtual environment.
+  languages: [
+    ['JavaScript', 43.9], ['CSS', 23.3], ['TypeScript', 21.5], ['EJS', 8], ['Other', 3.3],
+  ] as [string, number][],
+}
 
 export type Snapshot = {
   tag: string
@@ -104,7 +113,7 @@ export type Project = {
   stack: string[]
   links: Link[]
   status: string
-  image?: { src: string; alt: string }
+  image: { src: string; alt: string }
 }
 
 export const projects: Project[] = [
@@ -126,6 +135,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Auto Job Resume Tailor',
+    image: { src: '/shots/extension.jpg', alt: 'The extension side panel with a sample job' },
     line: 'Fill a job form once, not forty times.',
     detail:
       'A Chrome extension that autofills applications, reads the job description and builds a one page résumé for it. Three AI providers with automatic fallback.',
@@ -139,6 +149,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Drowsiness Detection',
+    image: { src: '/shots/drowsiness.svg', alt: 'Diagram: open eye and shut eye landmark points' },
     line: 'It speaks up when your eyes stay shut.',
     detail:
       'Watches eye and mouth movement through the webcam and raises a voice alert. First written in Python with dlib; the live version runs entirely in your browser.',
@@ -151,6 +162,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Weather Dashboard',
+    image: { src: '/shots/weather.jpg', alt: 'Bengaluru forecast in the weather dashboard' },
     line: 'The screen changes with the sky.',
     detail: 'A seven day forecast with a temperature graph, served over GraphQL, with a theme that follows the weather.',
     stack: ['React', 'GraphQL', 'Open-Meteo'],
@@ -159,6 +171,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Bakery Management',
+    image: { src: '/shots/bakery.jpg', alt: 'Home page of the bakery website' },
     line: 'A shop counter, a cart and an admin desk.',
     detail: 'A DBMS course project with server rendered pages, a cart and admin management.',
     stack: ['Node.js', 'Express', 'EJS'],

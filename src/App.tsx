@@ -1,7 +1,7 @@
 import { Contact } from './Contact'
 import { numbers, profile, projects, skills, type Project } from './data'
 import { Palette } from './Palette'
-import { Practice } from './Practice'
+import { Profiles } from './Profiles'
 import { Snapshots } from './Snapshots'
 import { toggleTheme } from './theme'
 
@@ -9,7 +9,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className={project.image ? 'card project feature' : 'card project'}>
+    <article className="card project">
       <div>
         <p className="status-tag" data-live={project.status === 'Live'}>{project.status}</p>
         <h3>{project.name}</h3>
@@ -24,7 +24,7 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </p>
       </div>
-      {project.image && <img src={project.image.src} alt={project.image.alt} width={1400} height={875} loading="lazy" />}
+      <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="lazy" />
     </article>
   )
 }
@@ -39,7 +39,7 @@ export function App() {
           <a className="wide-only" href="#work">Work</a>
           <a className="wide-only" href="#journey">Journey</a>
           <a className="wide-only" href="#skills">Skills</a>
-          <a className="wide-only" href="#practice">Practice</a>
+          <a className="wide-only" href="#profiles">Profiles</a>
           <a href="#contact">Contact</a>
           <Palette />
           <button type="button" className="pill" onClick={toggleTheme} aria-label="Switch light or dark theme">
@@ -95,7 +95,7 @@ export function App() {
           </p>
         </section>
 
-        <Practice />
+        <Profiles />
 
         <Contact />
       </main>
