@@ -11,7 +11,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "snapshot": "node --experimental-strip-types scripts/snapshot.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3",

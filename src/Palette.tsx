@@ -11,6 +11,7 @@ const open = (url: string) => () => void window.open(url, '_blank', 'noopener')
 
 export const commands: Command[] = [
   { label: 'Go to work', run: go('work') },
+  { label: 'Go to repositories', run: go('repos') },
   { label: 'Go to journey', run: go('journey') },
   { label: 'Go to skills', run: go('skills') },
   { label: 'Go to profiles', run: go('profiles') },

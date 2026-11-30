@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import contributions from './contributions.json'
-import { github, leetcode, profile, statsAsOf } from './data'
+import type { Stats } from '../api/_stats'
+import { profile } from './data'
+import { day, useStats } from './useStats'
 
 // One accent; shades of it separate the parts of a chart.
 const SHADES = [1, 0.7, 0.45, 0.3, 0.18]
@@ -83,7 +84,7 @@ function Chips({ items }: { items: (string | [string, number])[] }) {
   )
 }
 
-function Heatmap() {
+function Heatmap({ heat: contributions }: { heat: Stats['github']['heat'] }) {
   const cells = [...Array<string>(contributions.offset).fill('none'), ...contributions.levels]
   return (
     <div className="heat" role="img" aria-label={`GitHub activity from ${contributions.from} to ${contributions.to}`}>
@@ -94,50 +95,69 @@ function Heatmap() {
   )
 }
 
+// Share of public, non-forked repositories by their main language.
+function languageShares(repos: Stats['github']['repos']): [string, number][] {
+  const counts = new Map<string, number>()
+  for (const r of repos) if (!r.fork && r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1)
+  const total = [...counts.values()].reduce((a, b) => a + b, 0)
+  const sorted = [...counts].sort((a, b) => b[1] - a[1])
+  const top = sorted.slice(0, 4)
+  const rest = sorted.slice(4).reduce((sum, [, n]) => sum + n, 0)
+  if (rest) top.push(['Other', rest])
+  return top.map(([name, n]) => [name, Math.round((n / total) * 100)])
+}
+
 export function Profiles() {
+  const { stats, live } = useStats()
+  const { leetcode, tuf, gfg, code360, github } = stats
+  const languages = languageShares(github.repos)
+  const stale = Object.values(live).length > 0 && Object.values(live).some((ok) => !ok)
+
   return (
     <section id="profiles" className="section">
       <h2>Practice, in public.</h2>
       <p className="lead">450+ problems solved across four sites. Open any profile and check.</p>
       <div className="profiles">
-        <Card mark="LC" title="LeetCode" sub={`@${leetcode.handle}`} href={profile.leetcode}>
+        <Card mark="LC" title="LeetCode" sub="@0_saurav_" href={profile.leetcode}>
           <Ring parts={leetcode.levels} value={leetcode.solved} label="solved" />
           <Chips items={leetcode.topics} />
-          <p className="muted small">{leetcode.note}</p>
+          <p className="muted small">{[leetcode.language && `Mostly ${leetcode.language}`, leetcode.badge].filter(Boolean).join(' · ')}</p>
         </Card>
 
         <Card mark="TF" title="Take U Forward" sub="@_sourav" href={profile.tuf}>
-          <Tiles items={[['Solved', 237], ['Best streak', '72 d']]} />
-          <Chips items={['Go', 'Java', 'JavaScript', 'C++']} />
+          <Ring parts={tuf.levels} value={tuf.solved} label="solved" />
+          <Tiles items={[['Best streak', tuf.streak]]} />
         </Card>
 
-        <Card mark="GH" title="GitHub" sub={`@${github.handle}`} href={profile.github} wide>
-          <Tiles items={[['Contributions, last year', github.contributions], ['Public repositories', github.repos]]} />
-          <Heatmap />
+        <Card mark="GH" title="GitHub" sub="@77sauravkr" href={profile.github} wide>
+          <Tiles items={[['Contributions, last year', github.contributions], ['Public repositories', github.repos.length]]} />
+          <Heatmap heat={github.heat} />
           <div>
             <div className="langs" aria-hidden="true">
-              {github.languages.map(([name, percent], i) => (
+              {languages.map(([name, percent], i) => (
                 <i key={name} style={{ flexGrow: percent, background: shade(i) }} />
               ))}
             </div>
             <ul className="legend">
-              {github.languages.map(([name, percent], i) => (
+              {languages.map(([name, percent], i) => (
                 <li key={name}>
                   <i style={{ background: shade(i) }} />
                   {name} {percent}%
                 </li>
               ))}
             </ul>
+            <p className="muted small">Main language of each repository.</p>
           </div>
         </Card>
 
-        <Card mark="C3" title="Code360 by Coding Ninjas" sub="@souravkr" href={profile.code360}>
-          <Ring parts={[{ name: 'Coding', count: 57 }, { name: 'Quizzes', count: 43 }]} value={100} label="last year" />
-          <Chips items={['3854 EXP', 'College monthly topper', 'Longest streak 5 days']} />
+        <Card mark="GfG" title="GeeksforGeeks" sub="@77sauravihi" href={profile.gfg}>
+          <Ring parts={gfg.levels} value={gfg.solved} label="solved" />
+          <Tiles items={[['Coding score', gfg.score], ['Institute rank', gfg.rank]]} />
         </Card>
 
-        <Card mark="GfG" title="GeeksforGeeks" sub="@77sauravihi" href={profile.gfg}>
-          <p>Acharya Institute of Technology, Bengaluru · class of 2025</p>
+        <Card mark="C3" title="Code360 by Coding Ninjas" sub="@souravkr" href={profile.code360}>
+          <Ring parts={[{ name: 'Coding', count: code360.coding }, { name: 'Quizzes', count: code360.quizzes }]} value={code360.coding + code360.quizzes} label="last year" />
+          <Chips items={[`${code360.exp} EXP`, ...(code360.topper ? [`College monthly topper ×${code360.topper}`] : []), `Longest streak ${code360.streak} days`]} />
         </Card>
 
         <Card mark="in" title="LinkedIn" sub="in/souravkrr" href={profile.linkedin} action="Message">
@@ -150,7 +170,10 @@ export function Profiles() {
           <Chips items={['Go', 'React.js', 'Node.js', 'SQL', 'MongoDB']} />
         </Card>
       </div>
-      <p className="muted small">Numbers as of {statsAsOf}.</p>
+      <p className="muted small" role="status">
+        Coding and GitHub numbers refresh on their own. Last read {day(stats.updated)}.
+        {stale && ' A site did not answer, so some numbers are the saved ones.'}
+      </p>
     </section>
   )
 }

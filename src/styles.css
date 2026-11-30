@@ -178,6 +178,17 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .langs i { background: var(--accent); }
 .legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.875rem; }
 .legend li { display: flex; align-items: center; gap: 8px; }
+.filters { display: grid; gap: 16px; margin-bottom: 16px; }
+.filters input { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+.filters button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 16px; font-size: 0.875rem; }
+.filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.repos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.repos li { display: grid; min-width: 0; }
+.repo { display: flex; flex-direction: column; gap: 8px; padding: 24px; color: var(--ink); overflow-wrap: anywhere; transition: transform 0.4s var(--spring); }
+.repo:hover { text-decoration: none; transform: scale(1.02); }
+.repo span { font-size: 0.875rem; color: var(--muted); }
+.repo small { margin-top: auto; color: var(--muted); }
+
 .actions.start { justify-content: flex-start; margin-bottom: 16px; }
 .form .actions.start { margin: 0; }
 

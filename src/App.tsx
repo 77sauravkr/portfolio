@@ -2,6 +2,7 @@ import { Contact } from './Contact'
 import { numbers, profile, projects, skills, type Project } from './data'
 import { Palette } from './Palette'
 import { Profiles } from './Profiles'
+import { Repos } from './Repos'
 import { Snapshots } from './Snapshots'
 import { toggleTheme } from './theme'
 
@@ -75,8 +76,10 @@ export function App() {
               <ProjectCard key={p.name} project={p} />
             ))}
           </div>
-          <p><a href={`${profile.github}?tab=repositories`} target="_blank" rel="noreferrer">Everything else is on GitHub</a></p>
+          <p><a href="#repos">All my repositories</a></p>
         </section>
+
+        <Repos />
 
         <Snapshots />
 

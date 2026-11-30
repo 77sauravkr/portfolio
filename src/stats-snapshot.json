@@ -1,0 +1,228 @@
+{
+ "updated": "2026-11-30T19:42:54.931Z",
+ "leetcode": {
+  "solved": 179,
+  "levels": [
+   {
+    "name": "Easy",
+    "count": 74
+   },
+   {
+    "name": "Medium",
+    "count": 95
+   },
+   {
+    "name": "Hard",
+    "count": 10
+   }
+  ],
+  "topics": [
+   [
+    "Array",
+    102
+   ],
+   [
+    "String",
+    51
+   ],
+   [
+    "Two Pointers",
+    38
+   ],
+   [
+    "Hash Table",
+    37
+   ],
+   [
+    "Sorting",
+    25
+   ],
+   [
+    "Stack",
+    23
+   ],
+   [
+    "Math",
+    22
+   ],
+   [
+    "Binary Search",
+    21
+   ]
+  ],
+  "language": "C++",
+  "badge": "50 Days Badge 2024"
+ },
+ "tuf": {
+  "solved": 237,
+  "streak": "72 days",
+  "levels": [
+   {
+    "name": "Basic",
+    "count": 60
+   },
+   {
+    "name": "Core",
+    "count": 158
+   },
+   {
+    "name": "Pro",
+    "count": 19
+   }
+  ]
+ },
+ "gfg": {
+  "solved": 117,
+  "score": 314,
+  "rank": 55,
+  "levels": [
+   {
+    "name": "Basic",
+    "count": 18
+   },
+   {
+    "name": "Easy",
+    "count": 48
+   },
+   {
+    "name": "Medium",
+    "count": 51
+   }
+  ]
+ },
+ "code360": {
+  "coding": 57,
+  "quizzes": 43,
+  "exp": 3854,
+  "topper": 1,
+  "streak": 5
+ },
+ "github": {
+  "repos": [
+   {
+    "name": "DBMS_bakery_management",
+    "url": "https://github.com/77sauravkr/DBMS_bakery_management",
+    "description": "",
+    "language": "CSS",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "auto-job-resume-tailor",
+    "url": "https://github.com/77sauravkr/auto-job-resume-tailor",
+    "description": "Chrome extension: job match score, 1-page tailored resume and form autofill. No server; AI uses your own free API key.",
+    "language": "JavaScript",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": true
+   },
+   {
+    "name": "portfolio",
+    "url": "https://github.com/77sauravkr/portfolio",
+    "description": "Sourav Kumar's portfolio: React, TypeScript, Vercel and MongoDB Atlas",
+    "language": "TypeScript",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "Resume_Tailor_Extension",
+    "url": "https://github.com/77sauravkr/Resume_Tailor_Extension",
+    "description": "",
+    "language": "JavaScript",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "Locoman-server",
+    "url": "https://github.com/77sauravkr/Locoman-server",
+    "description": "live project",
+    "language": "TypeScript",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "locoMan-client",
+    "url": "https://github.com/77sauravkr/locoMan-client",
+    "description": "live project",
+    "language": "TypeScript",
+    "pushed": "2026-11-30",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "claude-animated-shorts",
+    "url": "https://github.com/77sauravkr/claude-animated-shorts",
+    "description": "Free Claude skill: viral animated story shorts (2D characters in a 3D world) with three.js + Remotion",
+    "language": "",
+    "pushed": "2026-11-01",
+    "fork": true,
+    "archived": false
+   },
+   {
+    "name": "AllLanguageCode",
+    "url": "https://github.com/77sauravkr/AllLanguageCode",
+    "description": "",
+    "language": "JavaScript",
+    "pushed": "2026-07-16",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "Drowsiness-and-Yawn-Detection-with-voice-alert",
+    "url": "https://github.com/77sauravkr/Drowsiness-and-Yawn-Detection-with-voice-alert",
+    "description": "",
+    "language": "Python",
+    "pushed": "2026-03-03",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "Drowsiness_Detection_",
+    "url": "https://github.com/77sauravkr/Drowsiness_Detection_",
+    "description": "",
+    "language": "Python",
+    "pushed": "2025-02-07",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "morphleLab",
+    "url": "https://github.com/77sauravkr/morphleLab",
+    "description": "",
+    "language": "Python",
+    "pushed": "2024-11-12",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "1AY21IS111",
+    "url": "https://github.com/77sauravkr/1AY21IS111",
+    "description": "Afford Medical Technologies ",
+    "language": "JavaScript",
+    "pushed": "2024-07-11",
+    "fork": false,
+    "archived": false
+   },
+   {
+    "name": "LeetCode-Questions-CompanyWise",
+    "url": "https://github.com/77sauravkr/LeetCode-Questions-CompanyWise",
+    "description": "Contains Company Wise Questions sorted based on Frequency and all time",
+    "language": "",
+    "pushed": "2024-06-23",
+    "fork": false,
+    "archived": false
+   }
+  ],
+  "contributions": 156,
+  "heat": {
+   "from": "2025-11-30",
+   "to": "2026-11-30",
+   "offset": 0,
+   "levels": "000000000000000000000000000200000000000000000000000000000000000000010000000000000000000000000100000000000000000000000000000000000001131022111000104011112220111122100000000000000000000000000000000000000000000000000000000000000000100000000001200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000001000001020104014"
+  }
+ }
+}

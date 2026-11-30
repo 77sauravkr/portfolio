@@ -21,34 +21,6 @@ export const numbers = [
   { value: '7', label: 'job portals it reads' },
 ]
 
-// Read from the public profiles. Update the numbers and this date together.
-export const statsAsOf = 'December 2026'
-
-export const leetcode = {
-  handle: '0_saurav_',
-  solved: 179,
-  levels: [
-    { name: 'Easy', count: 74 },
-    { name: 'Medium', count: 95 },
-    { name: 'Hard', count: 10 },
-  ],
-  topics: [
-    ['Array', 102], ['String', 51], ['Two Pointers', 38], ['Hash Table', 37],
-    ['Sorting', 25], ['Stack', 23], ['Math', 22], ['Binary Search', 21],
-  ] as [string, number][],
-  note: 'Mostly C++ · longest streak 41 days · 50 Days Badge 2024',
-}
-
-export const github = {
-  handle: '77sauravkr',
-  contributions: 156,
-  repos: 11,
-  // Share of code by bytes in my own repositories, leaving out one with a committed virtual environment.
-  languages: [
-    ['JavaScript', 43.9], ['CSS', 23.3], ['TypeScript', 21.5], ['EJS', 8], ['Other', 3.3],
-  ] as [string, number][],
-}
-
 export type Snapshot = {
   tag: string
   period: string
