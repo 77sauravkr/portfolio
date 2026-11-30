@@ -147,8 +147,11 @@ export const projects: Project[] = [
     line: 'A shop counter, a cart and an admin desk.',
     detail: 'A DBMS course project with server rendered pages, a cart and admin management.',
     stack: ['Node.js', 'Express', 'EJS'],
-    status: 'Code only',
-    links: [{ label: 'Code', href: 'https://github.com/77sauravkr/DBMS_bakery_management' }],
+    status: 'Live',
+    links: [
+      { label: 'Open the site', href: 'https://bakery-management-sigma.vercel.app' },
+      { label: 'Code', href: 'https://github.com/77sauravkr/DBMS_bakery_management' },
+    ],
   },
 ]
 
