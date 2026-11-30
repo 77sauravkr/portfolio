@@ -1,0 +1,9 @@
+.detector { max-width: 720px; padding-block: 32px 64px; text-align: center; }
+.stage { position: relative; padding: 8px; aspect-ratio: 4 / 3; border: 4px solid transparent; display: grid; place-items: center; overflow: hidden; }
+.stage[data-state='awake'] { border-color: var(--accent); }
+.stage[data-state='drowsy'] { border-color: #d70015; }
+.stage[data-state='yawning'] { border-color: #b25000; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.placeholder { color: var(--muted); }
+.verdict { font-size: 1.75rem; font-weight: 700; min-height: 1.5em; margin: 16px 0 0; }
+.readings { font-variant-numeric: tabular-nums; }
