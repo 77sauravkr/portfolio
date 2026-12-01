@@ -1,6 +1,6 @@
 # Sourav Kumar — portfolio
 
-**Live:** https://souravkrr.vercel.app
+**Live:** https://souravkr.in
 
 React, TypeScript and Vite, with one Vercel serverless function that saves contact messages to MongoDB Atlas.
 
