@@ -165,7 +165,7 @@ export function Profiles() {
           <Chips items={['Bengaluru', 'Karios', 'VTU']} />
         </Card>
 
-        <Card mark="N" title="Naukri" sub="Software Developer at Karios" href={profile.resume} action="Résumé">
+        <Card mark="N" title="Naukri" sub="Software Developer at Karios" href={profile.resume} action="Resume">
           <Tiles items={[['Experience', '1 yr'], ['Based in', 'BLR']]} />
           <Chips items={['Go', 'React.js', 'Node.js', 'iSCSI', 'Fibre Channel', 'NVMe/TCP', 'Ceph RBD']} />
         </Card>

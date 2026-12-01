@@ -1,4 +1,4 @@
-// Everything the page says lives here. Facts come from the résumé and the public repos.
+// Everything the page says lives here. Facts come from the resume and the public repos.
 export const profile = {
   name: 'Sourav Kumar',
   role: 'Software Developer at Karios',
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     image: { src: '/shots/extension.jpg', alt: 'The extension side panel with a sample job' },
     line: 'Fill a job form once, not forty times.',
     detail:
-      'A Chrome extension that autofills applications, reads the job description and builds a one page résumé for it. Three AI providers with automatic fallback.',
+      'A Chrome extension that autofills applications, reads the job description and builds a one page resume for it. Three AI providers with automatic fallback.',
     stack: ['JavaScript', 'Chrome MV3', 'Gemini', 'Groq'],
     status: 'Install from ZIP',
     links: [

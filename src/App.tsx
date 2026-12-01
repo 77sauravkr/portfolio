@@ -62,7 +62,7 @@ export function App() {
               <p className="tagline">I build cloud storage, and the screens people use to run it.</p>
               <p className="actions">
                 <a className="button" href="#work">See my projects</a>
-                <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
+                <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Resume</a>
               </p>
               <p className="eyebrow">{profile.role} · {profile.city}</p>
             </div>
