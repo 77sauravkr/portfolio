@@ -53,13 +53,20 @@ export function App() {
 
       <main id="main">
         <section id="top" className="hero">
-          <p className="eyebrow">{profile.role} · {profile.city}</p>
-          <h1>{profile.name}.</h1>
-          <p className="tagline">I build cloud storage, and the screens people use to run it.</p>
-          <p className="actions">
-            <a className="button" href="#work">See my projects</a>
-            <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
-          </p>
+          <div className="intro">
+            <div>
+              <p className="eyebrow">{profile.role} · {profile.city}</p>
+              <h1>{profile.name}.</h1>
+              <p className="tagline">I build cloud storage, and the screens people use to run it.</p>
+              <p className="actions">
+                <a className="button" href="#work">See my projects</a>
+                <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
+              </p>
+            </div>
+            <figure className="portrait">
+              <img src="/sourav.webp" alt="Sourav Kumar in a black suit" width={680} height={800} fetchPriority="high" />
+            </figure>
+          </div>
           <dl className="numbers">
             {numbers.map((n) => (
               <div key={n.label}>

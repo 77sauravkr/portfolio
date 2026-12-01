@@ -116,7 +116,7 @@ export function Profiles() {
   return (
     <section id="profiles" className="section">
       <h2>Practice, in public.</h2>
-      <p className="lead">450+ problems solved across four sites. Open any profile and check.</p>
+      <p className="lead">500+ problems solved across four sites. Open any profile and check.</p>
       <div className="profiles">
         <Card mark="LC" title="LeetCode" sub="@0_saurav_" href={profile.leetcode}>
           <Ring parts={leetcode.levels} value={leetcode.solved} label="solved" />

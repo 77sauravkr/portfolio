@@ -16,7 +16,7 @@ export const profile = {
 }
 
 export const numbers = [
-  { value: '450+', label: 'DSA problems solved' },
+  { value: '500+', label: 'DSA problems solved' },
   { value: '40+', label: 'form field types my extension detects' },
   { value: '7', label: 'job portals it reads' },
 ]
