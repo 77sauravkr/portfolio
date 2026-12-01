@@ -55,8 +55,8 @@ export function Palette() {
 
   return (
     <>
-      <button type="button" className="pill palette-open" onClick={show} aria-label="Search the page">
-        ⌘K
+      <button type="button" className="pill palette-open" onClick={show} title="Jump to a section or open a link">
+        Quick search <kbd>⌘K</kbd>
       </button>
       <dialog ref={dialog} className="palette" onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
         <form

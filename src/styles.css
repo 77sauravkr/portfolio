@@ -75,7 +75,7 @@ button { cursor: pointer; }
 .pill { border: 1px solid var(--line); background: transparent; border-radius: 999px; min-height: 32px; min-width: 32px; padding: 0 8px; }
 
 main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.hero { text-align: center; padding: 48px 0 64px; }
+.hero { text-align: center; padding: 48px 0 64px; overflow-x: clip; }
 .intro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; align-items: center; text-align: left; }
 .intro h1 { font-size: clamp(3.5rem, 10vw, 7rem); }
 .intro h1 span { display: block; }
@@ -212,6 +212,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .form .status { margin: 0; min-height: 1.5em; }
 .form .trap { position: absolute; left: -9999px; width: 1px; }
 
+.palette-open { padding: 0 12px; white-space: nowrap; }
+.palette-open kbd { font: inherit; color: var(--muted); margin-left: 8px; }
 .palette { width: min(480px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; background: var(--surface); color: var(--ink); margin-top: 15vh; }
 .palette[open] { animation: rise 0.5s var(--spring) both; }
 .palette::backdrop { background: rgb(0 0 0 / 0.4); backdrop-filter: blur(4px); }
@@ -271,4 +273,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 920px) {
+  .nav nav { gap: 12px; }
+  .palette-open kbd { display: none; }
 }
