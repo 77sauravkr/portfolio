@@ -83,7 +83,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .intro .tagline { margin-left: 0; }
 .intro .actions { justify-content: flex-start; }
 .intro .eyebrow { display: flex; align-items: center; gap: 8px; margin: 32px 0 0; color: var(--muted); font-weight: 400; font-size: 0.875rem; }
-.intro .eyebrow::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
 .portrait { margin: 0; position: relative; isolation: isolate; justify-self: end; align-self: end; width: 100%; }
 /* plain soft backdrop, so the dark jacket also reads on the dark theme */
 .portrait::before { content: ''; position: absolute; inset: -4% -8% 0; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 14%, transparent), transparent); }

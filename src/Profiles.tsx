@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Stats } from '../api/_stats'
 import { profile } from './data'
-import { day, useStats } from './useStats'
+import { useStats } from './useStats'
 
 // One accent; shades of it separate the parts of a chart.
 const SHADES = [1, 0.7, 0.45, 0.3, 0.18]
@@ -170,10 +170,9 @@ export function Profiles() {
           <Chips items={['Go', 'React.js', 'Node.js', 'SQL', 'MongoDB']} />
         </Card>
       </div>
-      <p className="muted small" role="status">
-        Coding and GitHub numbers refresh on their own. Last read {day(stats.updated)}.
-        {stale && ' A site did not answer, so some numbers are the saved ones.'}
-      </p>
+      {stale && (
+        <p className="muted small" role="status">A site did not answer, so some numbers are the saved ones.</p>
+      )}
     </section>
   )
 }
