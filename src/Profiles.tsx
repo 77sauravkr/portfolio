@@ -161,13 +161,13 @@ export function Profiles() {
         </Card>
 
         <Card mark="in" title="LinkedIn" sub="in/souravkrr" href={profile.linkedin} action="Message">
-          <p>Software Developer at Karios · Go, React.js, Node.js, REST APIs, SQL · Cloud storage (Ceph, iSCSI, NFS) · Ex-Infosys</p>
+          <p>Software Developer at Karios · SAN &amp; cloud storage (iSCSI, Fibre Channel, NVMe/TCP, Ceph RBD) · Go, React.js, Node.js · 500+ DSA</p>
           <Chips items={['Bengaluru', 'Karios', 'VTU']} />
         </Card>
 
         <Card mark="N" title="Naukri" sub="Software Developer at Karios" href={profile.resume} action="Résumé">
           <Tiles items={[['Experience', '1 yr'], ['Based in', 'BLR']]} />
-          <Chips items={['Go', 'React.js', 'Node.js', 'SQL', 'MongoDB']} />
+          <Chips items={['Go', 'React.js', 'Node.js', 'iSCSI', 'Fibre Channel', 'NVMe/TCP', 'Ceph RBD']} />
         </Card>
       </div>
       {stale && (
