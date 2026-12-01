@@ -32,14 +32,6 @@ export type Snapshot = {
 
 export const snapshots: Snapshot[] = [
   {
-    tag: '2019',
-    period: 'May 2019 to May 2021',
-    title: '10th and 12th',
-    place: 'Kendriya Vidyalaya, Gaya',
-    points: ['School in Gaya, Bihar, before moving to Bengaluru for engineering.'],
-    added: [],
-  },
-  {
     tag: '2021',
     period: 'Dec 2021 to May 2025',
     title: 'B.E. in Information Science',
@@ -56,10 +48,11 @@ export const snapshots: Snapshot[] = [
     title: 'System Engineer',
     place: 'Infosys, Mysore',
     points: [
-      'Built an inventory management system with Java, SQL and HSQL, and delivered it after testing.',
+      'Built an inventory management system with Java (OOP), HSQL, React and Node.js, and delivered it after testing.',
       'Wrote the CRUD operations and the Java to database integration.',
+      'Worked in an Agile team process.',
     ],
-    added: ['SQL', 'HSQL', 'Testing'],
+    added: ['SQL', 'HSQL', 'React', 'Node.js', 'Agile', 'Testing'],
   },
   {
     tag: '2026',
@@ -68,11 +61,59 @@ export const snapshots: Snapshot[] = [
     place: 'Karios, Bengaluru',
     points: [
       'Cloud storage features in Go, React and Node.js: volumes, snapshots, storage pools and NFS.',
-      'Built and tested iSCSI and Ceph RBD block storage support, with performance testing.',
+      'Contributed to SAN storage integration across 7 storage backends.',
       'Automated and integration tests, plus nightly builds in CI/CD.',
       'Moved legacy CloudStack calls to Karios REST APIs, which made tests more reliable.',
     ],
-    added: ['Go', 'React', 'Node.js', 'REST APIs', 'Ceph RBD', 'iSCSI', 'NFS', 'CI/CD'],
+    added: ['Go', 'REST APIs', 'Ceph RBD', 'iSCSI', 'Fibre Channel', 'NVMe/TCP', 'LINSTOR/DRBD', 'KVM', 'Linux', 'NFS', 'CI/CD'],
+  },
+]
+
+export const jobs = [
+  { company: 'Karios', role: 'Software Developer', period: 'Jul 2026 to now' },
+  { company: 'Infosys', role: 'System Engineer', period: 'Nov 2025 to Apr 2026' },
+]
+
+export const highlights = [
+  {
+    company: 'Karios',
+    area: 'SAN integration',
+    text: 'Contributed to **SAN storage integration** across **7 storage backends**, including iSCSI, Fibre Channel, NVMe/TCP, LINSTOR/DRBD and Ceph RBD, covering setup, code and UI.',
+  },
+  {
+    company: 'Karios',
+    area: 'Data integrity',
+    text: 'Tested the volume lifecycle with **checksum-based data integrity checks** and compared new backends against Ceph RBD, including a **57-check LINSTOR parity run with 52 passing (91%)**.',
+  },
+  {
+    company: 'Karios',
+    area: 'Testing',
+    text: 'Helped reproduce and fix **21 Fibre Channel test failures**, and supported a **39-check smoke test** run before every merge.',
+  },
+  {
+    company: 'Karios',
+    area: 'Reliability',
+    text: 'Helped resolve storage reliability issues, including **stuck volume detach**, **missing disk alerts** and **agents not recovering** after restarts.',
+  },
+  {
+    company: 'Karios',
+    area: 'NVMe discovery',
+    text: 'Helped reduce NVMe discovery connections on repeated rescans by **about 80%**.',
+  },
+  {
+    company: 'Karios',
+    area: 'Performance',
+    text: 'Helped benchmark VM lifecycle performance and identify a **worker-pool bottleneck**, where raising workers from 5 to 16 showed **59% higher throughput** in testing.',
+  },
+  {
+    company: 'Infosys',
+    area: 'Inventory management',
+    text: 'Built an **inventory management system** with **Java (OOP), HSQL, React and Node.js**, and delivered it after testing.',
+  },
+  {
+    company: 'Infosys',
+    area: 'Data layer',
+    text: 'Wrote the **CRUD operations** and the Java to database integration, working in an **Agile** team process.',
   },
 ]
 
@@ -159,6 +200,7 @@ export const skills = [
   { group: 'Languages', items: ['Go', 'JavaScript', 'TypeScript', 'Java', 'Python', 'C/C++'] },
   { group: 'Web', items: ['React', 'Node.js', 'Express', 'REST APIs', 'JWT', 'HTML', 'CSS'] },
   { group: 'Data', items: ['MongoDB', 'MySQL', 'HSQL'] },
-  { group: 'Storage and cloud', items: ['Ceph RBD', 'iSCSI', 'NFS', 'CloudStack', 'CI/CD'] },
+  { group: 'Storage and cloud', items: ['SAN', 'iSCSI', 'Fibre Channel', 'NVMe/TCP', 'LINSTOR/DRBD', 'Ceph RBD', 'NFS', 'Multipath', 'CHAP', 'CloudStack'] },
+  { group: 'Systems', items: ['Linux', 'KVM', 'CI/CD', 'Agile'] },
   { group: 'Testing and tools', items: ['Unit', 'Integration', 'Automation', 'Performance', 'Postman', 'Git'] },
 ]

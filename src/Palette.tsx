@@ -10,7 +10,8 @@ const go = (hash: string) => () => {
 const open = (url: string) => () => void window.open(url, '_blank', 'noopener')
 
 export const commands: Command[] = [
-  { label: 'Go to work', run: go('work') },
+  { label: 'Go to experience', run: go('experience') },
+  { label: 'Go to projects', run: go('work') },
   { label: 'Go to repositories', run: go('repos') },
   { label: 'Go to journey', run: go('journey') },
   { label: 'Go to skills', run: go('skills') },
@@ -74,7 +75,7 @@ export function Palette() {
               </button>
             </li>
           ))}
-          {matches.length === 0 && <li className="empty">Nothing by that name. Try “work” or “résumé”.</li>}
+          {matches.length === 0 && <li className="empty">Nothing by that name. Try “projects” or “résumé”.</li>}
         </ul>
       </dialog>
     </>

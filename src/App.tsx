@@ -1,4 +1,5 @@
 import { Contact } from './Contact'
+import { Experience } from './Experience'
 import { numbers, profile, projects, skills, type Project } from './data'
 import { Palette } from './Palette'
 import { Profiles } from './Profiles'
@@ -37,7 +38,8 @@ export function App() {
       <header className="nav">
         <nav aria-label="Main">
           <a className="brand" href="#top">{profile.name}</a>
-          <a className="wide-only" href="#work">Work</a>
+          <a className="wide-only" href="#experience">Experience</a>
+          <a className="wide-only" href="#work">Projects</a>
           <a className="wide-only" href="#journey">Journey</a>
           <a className="wide-only" href="#skills">Skills</a>
           <a className="wide-only" href="#profiles">Profiles</a>
@@ -55,7 +57,7 @@ export function App() {
           <h1>{profile.name}.</h1>
           <p className="tagline">I build cloud storage, and the screens people use to run it.</p>
           <p className="actions">
-            <a className="button" href="#work">See my work</a>
+            <a className="button" href="#work">See my projects</a>
             <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
           </p>
           <dl className="numbers">
@@ -67,6 +69,8 @@ export function App() {
             ))}
           </dl>
         </section>
+
+        <Experience />
 
         <section id="work" className="section">
           <h2>Things I have built.</h2>
