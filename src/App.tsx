@@ -55,16 +55,19 @@ export function App() {
         <section id="top" className="hero">
           <div className="intro">
             <div>
-              <p className="eyebrow">{profile.role} · {profile.city}</p>
-              <h1>{profile.name}.</h1>
+              <h1 aria-label={profile.name}>
+                <span aria-hidden="true">Sour<em>av.</em></span>
+                <span aria-hidden="true">Kum<em>ar.</em></span>
+              </h1>
               <p className="tagline">I build cloud storage, and the screens people use to run it.</p>
               <p className="actions">
                 <a className="button" href="#work">See my projects</a>
                 <a className="button ghost" href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
               </p>
+              <p className="eyebrow">{profile.role} · {profile.city}</p>
             </div>
             <figure className="portrait">
-              <img src="/sourav.webp" alt="Sourav Kumar in a black suit" width={680} height={800} fetchPriority="high" />
+              <img src="/sourav.webp" alt="Black and white portrait of Sourav Kumar" width={926} height={720} fetchPriority="high" />
             </figure>
           </div>
           <dl className="numbers">

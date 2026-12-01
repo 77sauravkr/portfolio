@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { snapshots, type Snapshot } from './data'
 
-function Detail({ snapshot }: { snapshot: Snapshot }) {
+function Detail({ snapshot, earlier = [] }: { snapshot: Snapshot; earlier?: string[] }) {
   return (
     <>
       <p className="muted small">{snapshot.period}</p>
@@ -13,7 +13,10 @@ function Detail({ snapshot }: { snapshot: Snapshot }) {
         ))}
       </ul>
       {snapshot.added.length > 0 && (
-        <ul className="added" aria-label="Skills added in this snapshot">
+        <ul className="added" aria-label={earlier.length ? 'Skills so far, new ones marked with a plus' : 'Skills added in this snapshot'}>
+          {earlier.map((skill) => (
+            <li key={skill} className="earlier">{skill}</li>
+          ))}
           {snapshot.added.map((skill) => (
             <li key={skill}>+ {skill}</li>
           ))}
@@ -57,7 +60,7 @@ export function Snapshots() {
           </div>
           <div className="snapshot-body">
             <div key={index} className="settle">
-              <Detail snapshot={snapshots[index]} />
+              <Detail snapshot={snapshots[index]} earlier={snapshots.slice(0, index).flatMap((s) => s.added)} />
             </div>
             <p className="total">
               <strong key={total} className="settle">{total}</strong>
