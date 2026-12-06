@@ -6,7 +6,12 @@
 .stats .card strong { font-size: 2rem; }
 .stats h2 { font-size: 1rem; margin: 0 0 4px; }
 .stats .line { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
-.stats .bar { align-items: center; }
-.stats .bar span { width: 3.5em; }
-.stats .bar i { flex: 1; height: 8px; border-radius: 4px; background: currentColor; opacity: .35; align-self: center; max-width: 100%; }
-.stats .bar i { flex: none; }
+.stats h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+.stats > p { margin: -8px 0 0; }
+.stats .bar { display: grid; grid-template-columns: 3.2em 1fr 2.2em; align-items: center; gap: 10px; }
+.stats .bar span { white-space: nowrap; }
+.stats .bar b { text-align: right; }
+.stats .track { height: 8px; border-radius: 4px; background: #8883; overflow: hidden; }
+.stats .track i { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .6; }
+.stats .line span { overflow-wrap: anywhere; }
+.stats .card { min-width: 0; }

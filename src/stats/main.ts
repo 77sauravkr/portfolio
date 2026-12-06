@@ -57,7 +57,7 @@ async function load(key: string) {
   if (!res.ok) return login(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? 'Could not load.')
   sessionStorage.setItem('stats-key', key)
   const data = (await res.json()) as Data
-  app.replaceChildren(el('h1', 'Visits, last 30 days'))
+  app.replaceChildren(el('h1', 'Visits'), el('p', 'Last 30 days', 'muted'))
   const totals = el('div', '', 'totals')
   const total = (n: number, label: string) => {
     const box = el('div', '', 'card')
@@ -71,9 +71,11 @@ async function load(key: string) {
   const max = Math.max(1, ...data.days.map((d) => d.count))
   for (const d of data.days.slice(-14)) {
     const line = el('p', '', 'line bar')
+    const track = el('div', '', 'track')
     const bar = el('i')
     bar.style.width = `${(d.count / max) * 100}%`
-    line.append(el('span', d.day.slice(5)), bar, el('b', String(d.count)))
+    track.append(bar)
+    line.append(el('span', d.day.slice(5)), track, el('b', String(d.count)))
     days.append(line)
   }
   app.append(days, table('Came from', data.refs), table('Countries', data.countries), table('Devices', data.devices), table('Links clicked', data.clicks))
