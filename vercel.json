@@ -2,7 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "trailingSlash": false,
-  "rewrites": [{ "source": "/drowsiness", "destination": "/drowsiness/index.html" }],
+  "rewrites": [
+    { "source": "/drowsiness", "destination": "/drowsiness/index.html" },
+    { "source": "/stats", "destination": "/stats/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

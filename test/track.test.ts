@@ -1,18 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import handler from '../api/track'
+import { allowed } from '../api/visits'
 import { device, parseTrack, where } from '../api/_track'
 
 describe('parseTrack', () => {
   it('accepts a visit from one of my tagged links', () => {
-    expect(parseTrack({ event: 'visit', ref: 'LinkedIn' })).toEqual({ event: 'visit', ref: 'linkedin' })
+    expect(parseTrack({ event: 'visit', ref: 'LinkedIn' })).toMatchObject({ event: 'visit', ref: 'linkedin', alert: true })
   })
-  it('ignores a visit with an unknown or missing tag', () => {
-    expect(parseTrack({ event: 'visit', ref: 'spam-site' })).toBeUndefined()
-    expect(parseTrack({ event: 'visit' })).toBeUndefined()
+  it('counts an untagged visit but does not alert on it', () => {
+    expect(parseTrack({ event: 'visit', ref: 'spam-site' })).toMatchObject({ ref: 'spam-site', alert: false })
+    expect(parseTrack({ event: 'visit' })).toMatchObject({ ref: 'direct', alert: false })
+  })
+  it('keeps a click label to safe characters and requires one', () => {
+    expect(parseTrack({ event: 'click', label: 'GitHub.com/77sauravkr/<x>' })).toMatchObject({ label: 'github.com/77sauravkr/x', alert: false })
+    expect(parseTrack({ event: 'click' })).toBeUndefined()
   })
   it('accepts a resume open with or without a tag, and strips odd characters', () => {
-    expect(parseTrack({ event: 'resume' })).toEqual({ event: 'resume', ref: 'direct' })
-    expect(parseTrack({ event: 'resume', ref: 'a<b>c' })).toEqual({ event: 'resume', ref: 'abc' })
+    expect(parseTrack({ event: 'resume' })).toMatchObject({ event: 'resume', ref: 'direct', alert: true })
+    expect(parseTrack({ event: 'resume', ref: 'a<b>c' })).toMatchObject({ event: 'resume', ref: 'abc' })
   })
   it('rejects other events and bodies', () => {
     expect(parseTrack({ event: 'delete' })).toBeUndefined()
@@ -54,5 +59,14 @@ describe('track handler', () => {
     vi.stubGlobal('fetch', send)
     await post({ event: 'visit' }, '8.8.8.8')
     expect(send).not.toHaveBeenCalled()
+  })
+})
+
+describe('stats key', () => {
+  it('only lets the exact key in', () => {
+    expect(allowed('secret', 'secret')).toBe(true)
+    expect(allowed('secreT', 'secret')).toBe(false)
+    expect(allowed('secret', undefined)).toBe(false)
+    expect(allowed(undefined, 'secret')).toBe(false)
   })
 })

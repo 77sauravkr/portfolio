@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: { main: page('index.html'), drowsiness: page('drowsiness/index.html') },
+      input: { main: page('index.html'), drowsiness: page('drowsiness/index.html'), stats: page('stats/index.html') },
     },
   },
 })
