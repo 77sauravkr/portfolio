@@ -70,3 +70,23 @@ describe('stats key', () => {
     expect(allowed(undefined, 'secret')).toBe(false)
   })
 })
+
+import { eventPath, readPath } from '../api/_track'
+import { summarize } from '../api/visits'
+
+describe('event files', () => {
+  it('round-trips an event through its file name', () => {
+    const now = new Date('2026-12-06T10:00:00Z')
+    const path = eventPath({ event: 'click', ref: 'linkedin', label: 'github.com/77sauravkr', alert: false }, { country: 'IN', city: 'Bengaluru', device: 'phone' }, now)
+    expect(path.startsWith('events/2026-12-06/')).toBe(true)
+    expect(readPath(path)).toMatchObject({ type: 'click', ref: 'linkedin', label: 'github.com/77sauravkr', country: 'IN', city: 'Bengaluru', device: 'phone', at: now })
+  })
+  it('summarizes counts and ignores old events', () => {
+    const now = new Date('2026-12-06T10:00:00Z')
+    const mk = (type: string, ref: string, daysAgo: number) => ({ type, ref, label: '', country: 'IN', city: '', device: 'phone', at: new Date(now.getTime() - daysAgo * 86400000) })
+    const s = summarize([mk('visit', 'linkedin', 1), mk('visit', 'linkedin', 2), mk('visit', 'direct', 3), mk('resume', 'linkedin', 1), mk('visit', 'old', 40)], now)
+    expect(s.visits).toBe(3)
+    expect(s.resumes).toBe(1)
+    expect(s.refs[0]).toEqual({ _id: 'linkedin', count: 2 })
+  })
+})

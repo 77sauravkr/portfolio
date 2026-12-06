@@ -17,6 +17,7 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.9.0",
     "mongodb": "^7.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

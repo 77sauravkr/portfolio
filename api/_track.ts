@@ -45,3 +45,31 @@ export function place(value?: string) {
 export function where(country?: string, city?: string) {
   return [place(city), place(country)].filter(Boolean).join(', ') || 'unknown place'
 }
+
+// An event is stored as an empty file whose name carries the data, so reading the stats needs a
+// listing only. Fields never contain "~" (they are cleaned first) and "/" becomes "!".
+export type Stored = { type: string; ref: string; label: string; country: string; city: string; device: string; at: Date }
+
+const field = (value: string) => encodeURIComponent(value.replace(/\//g, '!') || '-')
+
+export function eventPath(track: TrackEvent, where: { country: string; city: string; device: string }, now = new Date(), random = Math.random().toString(36).slice(2, 8)) {
+  const day = now.toISOString().slice(0, 10)
+  const name = [now.getTime(), track.event, track.ref, track.label, where.country, where.city, where.device].map((v) => field(String(v))).join('~')
+  // A fixed extension keeps the store from inserting its own suffix in the middle of the data.
+  return `events/${day}/${name}~${random}.t`
+}
+
+export function readPath(pathname: string): Stored | undefined {
+  const name = (pathname.split('/').pop() ?? '').replace(/\.t$/, '')
+  const [time, type, ref, label, country, city, device] = name.split('~').map((v) => {
+    try {
+      const text = decodeURIComponent(v).replace(/!/g, '/')
+      return text === '-' ? '' : text
+    } catch {
+      return ''
+    }
+  })
+  const at = new Date(Number(time))
+  if (!type || Number.isNaN(at.getTime())) return undefined
+  return { type, ref, label, country, city, device, at }
+}
