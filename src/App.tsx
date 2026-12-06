@@ -127,7 +127,7 @@ export function App() {
           <a href={profile.code360} target="_blank" rel="noreferrer">Code360</a>
           <a href={`mailto:${profile.email}`}>Email</a>
         </p>
-        <p className="muted small">© {new Date().getFullYear()} {profile.name}</p>
+        <p className="muted small">© {new Date().getFullYear()} {profile.name} · Anonymous visit counts only, no cookies</p>
       </footer>
     </>
   )

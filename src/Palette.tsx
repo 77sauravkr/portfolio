@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from './data'
+import { trackResume } from './track'
 
 export type Command = { label: string; run: () => void }
 
@@ -18,7 +19,7 @@ export const commands: Command[] = [
   { label: 'Go to profiles', run: go('profiles') },
   { label: 'Message on WhatsApp', run: open(`https://wa.me/${profile.whatsapp}`) },
   { label: 'Write to me', run: go('contact') },
-  { label: 'Open resume', run: open(profile.resume) },
+  { label: 'Open resume', run: () => { trackResume(); open(profile.resume)() } },
   { label: 'Open GitHub', run: open(profile.github) },
   { label: 'Open LinkedIn', run: open(profile.linkedin) },
   { label: 'Open LeetCode', run: open(profile.leetcode) },
